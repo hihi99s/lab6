@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       layout:decorate="~{_layout}"
       lang="vi">
 <head>
@@ -10,7 +11,8 @@
 <div layout:fragment="content">
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h2 class="fw-bold">📦 Danh sách Sản phẩm</h2>
-        <a href="/products/new" class="btn btn-success">+ Thêm sản phẩm</a>
+        <!-- Chỉ ADMIN mới thấy nút Thêm sản phẩm -->
+        <a href="/products/new" class="btn btn-success" sec:authorize="hasRole('ADMIN')">+ Thêm sản phẩm</a>
     </div>
 
     <div th:if="${#lists.isEmpty(products)}" class="alert alert-info">
@@ -27,7 +29,8 @@
                 <th>Giá (VNĐ)</th>
                 <th>Số lượng</th>
                 <th>Danh mục</th>
-                <th>Hành động</th>
+                <!-- Chỉ ADMIN mới thấy cột Hành động -->
+                <th sec:authorize="hasRole('ADMIN')">Hành động</th>
             </tr>
         </thead>
         <tbody>
@@ -45,7 +48,8 @@
                 <td th:text="${#numbers.formatDecimal(product.price, 0, 'COMMA', 0, 'POINT')}"></td>
                 <td th:text="${product.quantity}"></td>
                 <td th:text="${product.category != null ? product.category.name : 'N/A'}"></td>
-                <td>
+                <!-- Chỉ ADMIN mới thấy nút Sửa/Xóa -->
+                <td sec:authorize="hasRole('ADMIN')">
                     <a th:href="@{/products/edit/{id}(id=${product.id})}" class="btn btn-sm btn-warning me-1">✏️ Sửa</a>
                     <a th:href="@{/products/delete/{id}(id=${product.id})}"
                        class="btn btn-sm btn-danger"

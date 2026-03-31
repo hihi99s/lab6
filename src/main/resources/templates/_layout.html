@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
       lang="vi">
 <head>
     <meta charset="UTF-8">
@@ -11,12 +12,46 @@
         body { background-color: #f8f9fa; }
         .navbar { background-color: #343a40 !important; }
         .table-hover tbody tr:hover { background-color: #e9ecef; }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .user-badge {
+            background: rgba(255,255,255,0.15);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        .btn-logout {
+            border: 1px solid rgba(255,255,255,0.3);
+            color: #fff;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        .btn-logout:hover {
+            background: rgba(255,255,255,0.15);
+            color: #fff;
+        }
     </style>
 </head>
 <body>
     <nav class="navbar navbar-expand-lg navbar-dark mb-4">
         <div class="container">
             <a class="navbar-brand fw-bold" href="/products">🛒 Quản lý Sản phẩm</a>
+
+            <div class="user-info" sec:authorize="isAuthenticated()">
+                <span class="text-light user-badge">
+                    👤 <span sec:authentication="name">User</span>
+                    <span class="badge bg-info ms-1" sec:authorize="hasRole('ADMIN')">ADMIN</span>
+                    <span class="badge bg-secondary ms-1" sec:authorize="hasRole('USER')">USER</span>
+                </span>
+                <form th:action="@{/logout}" method="post" class="d-inline mb-0">
+                    <button type="submit" class="btn btn-logout btn-sm">🚪 Đăng xuất</button>
+                </form>
+            </div>
         </div>
     </nav>
 
